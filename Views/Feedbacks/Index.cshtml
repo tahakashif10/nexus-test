@@ -1,0 +1,65 @@
+@model IEnumerable<Nexus_Communication_System.Models.Feedback>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Customer_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Booking_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Rating)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Comments)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Feedback_Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Response_Status)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Customer_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Booking_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Rating)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Comments)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Feedback_Date)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Response_Status)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Feedback_ID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Feedback_ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Feedback_ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

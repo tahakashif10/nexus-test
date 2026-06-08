@@ -1,0 +1,90 @@
+@model IEnumerable<Nexus_Communication_System.Models.Payment>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Booking_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Customer_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Payment_Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Payment_Method)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Transaction_No)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Amount_Paid)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tax_Amount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Discount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Final_Amount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Payment_Status)
+            </th>
+            <th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Booking_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Customer_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Payment_Date)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Payment_Method)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Transaction_No)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Amount_Paid)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Tax_Amount)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Discount)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Final_Amount)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Payment_Status)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Payment_ID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Payment_ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Payment_ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

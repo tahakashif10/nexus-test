@@ -1,0 +1,84 @@
+@model Nexus_Communication_System.Models.Payment
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Payment</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Booking_ID" class="control-label"></label>
+                <input asp-for="Booking_ID" class="form-control" />
+                <span asp-validation-for="Booking_ID" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Customer_ID" class="control-label"></label>
+                <input asp-for="Customer_ID" class="form-control" />
+                <span asp-validation-for="Customer_ID" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Payment_Date" class="control-label"></label>
+                <input asp-for="Payment_Date" class="form-control" />
+                <span asp-validation-for="Payment_Date" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Payment_Method" class="control-label"></label>
+                <input asp-for="Payment_Method" class="form-control" />
+                <span asp-validation-for="Payment_Method" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Transaction_No" class="control-label"></label>
+                <input asp-for="Transaction_No" class="form-control" />
+                <span asp-validation-for="Transaction_No" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Amount_Paid" class="control-label"></label>
+                <input asp-for="Amount_Paid" class="form-control" />
+                <span asp-validation-for="Amount_Paid" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Tax_Amount" class="control-label"></label>
+                <input asp-for="Tax_Amount" class="form-control" />
+                <span asp-validation-for="Tax_Amount" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Discount" class="control-label"></label>
+                <input asp-for="Discount" class="form-control" />
+                <span asp-validation-for="Discount" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Final_Amount" class="control-label"></label>
+                <input asp-for="Final_Amount" class="form-control" />
+                <span asp-validation-for="Final_Amount" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Payment_Status" class="control-label"></label>
+                <input asp-for="Payment_Status" class="form-control" />
+                <span asp-validation-for="Payment_Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

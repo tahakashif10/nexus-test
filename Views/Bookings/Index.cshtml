@@ -1,0 +1,102 @@
+@model IEnumerable<Nexus_Communication_System.Models.Booking>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Customer_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Service_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Schedule_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Booking_Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Service_Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Booking_Time)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Quantity)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Total_Amount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Advance_Payment)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Booking_Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Remarks)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Customer_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Service_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Employee_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Schedule_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Booking_Date)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Service_Date)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Booking_Time)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Quantity)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Total_Amount)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Advance_Payment)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Booking_Status)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Remarks)
+            </td>
+            <td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Booking_ID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Booking_ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Booking_ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

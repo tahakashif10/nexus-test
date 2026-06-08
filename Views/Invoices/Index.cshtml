@@ -1,0 +1,65 @@
+@model IEnumerable<Nexus_Communication_System.Models.Invoice>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Payment_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Booking_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Invoice_Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Invoice_Amount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tax)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Net_Amount)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Payment_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Booking_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Invoice_Date)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Invoice_Amount)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Tax)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Net_Amount)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Invoice_ID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Invoice_ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Invoice_ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

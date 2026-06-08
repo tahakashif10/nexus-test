@@ -1,0 +1,65 @@
+@model IEnumerable<Nexus_Communication_System.Models.ServiceSchedule>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Service_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Available_Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Start_Time)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.End_Time)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Availability_Status)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Employee_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Service_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Available_Date)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Start_Time)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.End_Time)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Availability_Status)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Schedule_ID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Schedule_ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Schedule_ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
